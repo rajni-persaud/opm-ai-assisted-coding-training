@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f4ed">
+  <meta name="description" content="A gentle space for breathing, grounding, and finding support when life feels overwhelming.">
+  <title>Mental Health Matters.</title>
+  <style>
+    :root {
+      --cream: #f6f4ed;
+      --paper: #fffefa;
+      --sage: #dce7dc;
+      --sage-deep: #526b5d;
+      --sage-dark: #344d41;
+      --blue: #dce6ed;
+      --blue-deep: #526c7d;
+      --ink: #35433e;
+      --muted: #68756f;
+      --line: #e5e8e1;
+      --shadow: 0 18px 50px rgba(57, 76, 66, .08);
+      --radius: 24px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+    a { color: inherit; }
+    button { font: inherit; }
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 14px max(5vw, 22px);
+      background: rgba(246, 244, 237, .92);
+      border-bottom: 1px solid rgba(82, 107, 93, .10);
+      backdrop-filter: blur(14px);
+    }
+    .brand {
+      color: var(--sage-dark);
+      font-weight: 700;
+      letter-spacing: -.03em;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .nav-links { display: flex; gap: clamp(14px, 3vw, 34px); }
+    .nav-links a {
+      color: var(--muted);
+      font-size: .92rem;
+      text-decoration: none;
+      transition: color .25s ease;
+    }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--sage-dark); }
+    .wrap { width: min(1080px, 90vw); margin: 0 auto; }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(76px, 12vw, 142px) 0 clamp(82px, 11vw, 130px);
+      background:
+        radial-gradient(ellipse at 82% 22%, rgba(220, 230, 237, .8), transparent 34%),
+        radial-gradient(ellipse at 13% 78%, rgba(220, 231, 220, .8), transparent 34%),
+        var(--cream);
+    }
+    .hero-inner { max-width: 760px; position: relative; z-index: 1; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 18px;
+      color: var(--sage-deep);
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 26px; height: 1px;
+      background: var(--sage-deep);
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 720px;
+      margin-bottom: 22px;
+      color: var(--sage-dark);
+      font-size: clamp(2.8rem, 7vw, 5.6rem);
+      font-weight: 600;
+      letter-spacing: -.065em;
+      line-height: 1.04;
+    }
+    .hero-copy {
+      max-width: 590px;
+      margin-bottom: 32px;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 2vw, 1.22rem);
+    }
+    .button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      min-height: 50px;
+      padding: 12px 22px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--sage-dark);
+      color: white;
+      font-weight: 650;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform .25s ease, background .25s ease, box-shadow .25s ease;
+      box-shadow: 0 8px 20px rgba(52, 77, 65, .14);
+    }
+    .button:hover { transform: translateY(-2px); background: #405d4d; }
+    .button:focus-visible, a:focus-visible, input:focus-visible {
+      outline: 3px solid #8da99a;
+      outline-offset: 4px;
+    }
+    .button.secondary {
+      background: #edf2ed;
+      color: var(--sage-dark);
+      box-shadow: none;
+      border: 1px solid #dce6dc;
+    }
+    .hero-note {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 26px;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+    .hero-note span { color: var(--sage-deep); font-size: 1.1rem; }
+    section { padding: clamp(70px, 9vw, 110px) 0; }
+    .section-heading { max-width: 650px; margin-bottom: 42px; }
+    .section-heading h2 {
+      margin-bottom: 13px;
+      color: var(--sage-dark);
+      font-size: clamp(2.1rem, 4.6vw, 3.45rem);
+      font-weight: 600;
+      letter-spacing: -.05em;
+      line-height: 1.12;
+    }
+    .section-heading p { color: var(--muted); font-size: 1.05rem; }
+    #tools { background: var(--paper); }
+    .tips {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 42px;
+    }
+    .tip {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #fff;
+    }
+    .tip-icon {
+      display: grid;
+      place-items: center;
+      width: 38px; height: 38px;
+      margin-bottom: 12px;
+      border-radius: 50%;
+      background: var(--sage);
+      color: var(--sage-dark);
+      font-size: 1.05rem;
+    }
+    .tip h3 { margin-bottom: 5px; font-size: 1rem; }
+    .tip p { margin: 0; color: var(--muted); font-size: .93rem; }
+    .tools-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: stretch; }
+    .tool-card {
+      padding: clamp(23px, 4vw, 36px);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+    .tool-card h3 {
+      margin-bottom: 7px;
+      color: var(--sage-dark);
+      font-size: 1.35rem;
+      letter-spacing: -.025em;
+    }
+    .tool-card .sub { margin-bottom: 22px; color: var(--muted); font-size: .93rem; }
+    .breathing-area {
+      display: grid;
+      place-items: center;
+      min-height: 275px;
+      margin: 8px 0 18px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #f0f4ef, #edf2f5);
+    }
+    .breath-orbit {
+      display: grid;
+      place-items: center;
+      width: 190px; height: 190px;
+      border-radius: 50%;
+      background: rgba(178, 202, 184, .28);
+      transition: transform 4s ease-in-out, background 4s ease-in-out;
+      transform: scale(.78);
+    }
+    .breath-orbit.inhale { transform: scale(1); background: rgba(178, 202, 184, .55); }
+    .breath-orbit.hold { transform: scale(1); background: rgba(178, 202, 184, .42); transition-duration: .5s; }
+    .breath-orbit.exhale { transform: scale(.78); background: rgba(178, 202, 184, .22); }
+    .breath-core {
+      display: grid;
+      place-content: center;
+      width: 142px; height: 142px;
+      border: 1px solid rgba(82, 107, 93, .17);
+      border-radius: 50%;
+      background: rgba(255, 254, 250, .88);
+      text-align: center;
+    }
+    .breath-prompt { color: var(--sage-dark); font-size: 1.2rem; font-weight: 650; }
+    .breath-count { color: var(--muted); font-size: .82rem; }
+    .tool-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .status { min-height: 24px; color: var(--muted); font-size: .85rem; }
+    .grounding-list { display: grid; gap: 10px; margin: 0 0 22px; padding: 0; list-style: none; }
+    .grounding-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: #fff;
+      transition: background .2s ease, border-color .2s ease;
+    }
+    .grounding-item:has(input:checked) { background: #f0f5ef; border-color: #cbd9cc; }
+    .grounding-item input {
+      width: 18px; height: 18px;
+      margin: 4px 0 0;
+      accent-color: var(--sage-deep);
+      flex: 0 0 auto;
+      cursor: pointer;
+    }
+    .grounding-item label { cursor: pointer; line-height: 1.45; }
+    .grounding-item strong { display: block; color: var(--sage-dark); font-size: .94rem; }
+    .grounding-item span { display: block; color: var(--muted); font-size: .86rem; }
+    .progress-line {
+      height: 6px;
+      overflow: hidden;
+      margin-bottom: 9px;
+      border-radius: 20px;
+      background: #edf0eb;
+    }
+    .progress-fill { width: 0; height: 100%; border-radius: inherit; background: #88a28d; transition: width .35s ease; }
+    .progress-text { margin-bottom: 18px; color: var(--muted); font-size: .82rem; }
+    #help { background: #eaf0f3; }
+    #help .section-heading h2 { color: #405a6b; }
+    .help-intro {
+      max-width: 720px;
+      margin: -12px 0 34px;
+      color: #5c6d77;
+      font-size: 1.05rem;
+    }
+    .help-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .help-card {
+      padding: 28px;
+      border: 1px solid rgba(82, 108, 125, .13);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, .82);
+    }
+    .help-card .tag {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 5px 10px;
+      border-radius: 30px;
+      background: #e7eef2;
+      color: var(--blue-deep);
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+    .help-card h3 { margin-bottom: 5px; color: #405a6b; font-size: 1.3rem; }
+    .help-number { margin: 12px 0 4px; color: #344e60; font-size: 2rem; font-weight: 700; letter-spacing: -.04em; }
+    .help-card p { color: #62727b; font-size: .93rem; }
+    .copy-button {
+      min-height: 42px;
+      padding: 9px 16px;
+      border: 1px solid #cbd9e0;
+      border-radius: 999px;
+      background: #f5f8fa;
+      color: #405a6b;
+      font-weight: 650;
+      cursor: pointer;
+      transition: background .2s ease;
+    }
+    .copy-button:hover { background: #e8f0f4; }
+    .copy-status { min-height: 20px; margin: 8px 0 0 !important; font-size: .8rem !important; }
+    .global-note {
+      margin-top: 22px;
+      padding: 20px 22px;
+      border-left: 3px solid #8ca7b5;
+      border-radius: 0 14px 14px 0;
+      background: rgba(255,255,255,.55);
+      color: #5c6d77;
+      font-size: .92rem;
+    }
+    .global-note a { color: #405a6b; font-weight: 650; }
+    footer { padding: 28px 20px; background: #e1e9e4; color: #66756d; text-align: center; font-size: .84rem; }
+    footer p { margin: 0; }
+    .fade-in { animation: settle-in 1s ease both; }
+    @keyframes settle-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 760px) {
+      .site-nav { align-items: flex-start; flex-direction: column; gap: 7px; padding-top: 12px; padding-bottom: 12px; }
+      .nav-links { width: 100%; justify-content: space-between; gap: 8px; }
+      .nav-links a { font-size: .82rem; }
+      .tips { grid-template-columns: 1fr; }
+      .tools-grid, .help-cards { grid-template-columns: 1fr; }
+      .hero { padding-top: 82px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+
+</head>
+<body>
+  <nav class="site-nav" aria-label="Main navigation">
+    <a class="brand" href="#home">Mental Health Matters.</a>
+    <div class="nav-links">
+      <a href="#home">Take a Breath</a>
+      <a href="#tools">Coping Tools</a>
+      <a href="#help">Reach Out</a>
+    </div>
+  </nav>
+
+  <main>
+
+    <header class="hero" id="home">
+      <div class="wrap hero-inner fade-in">
+        <p class="eyebrow">A gentle pause for you</p>
+        <h1>You don't have to figure it all out today.</h1>
+        <p class="hero-copy">If your mind feels busy or the day feels heavy, take this moment one breath at a time. You deserve patience, care, and support exactly as you are.</p>
+        <a class="button" href="#tools">Find a little calm <span aria-hidden="true">↓</span></a>
+        <p class="hero-note"><span aria-hidden="true">✿</span> There is no right way to feel. Start wherever you are.</p>
+      </div>
+    </header>
+
+    <section id="tools">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">Small steps, right now</p>
+          <h2>When you feel overwhelmed</h2>
+          <p>You don't need to solve everything at once. Try one small thing that feels manageable. It's okay if you need to go slowly.</p>
+        </div>
+
+        <div class="tips">
+          <article class="tip">
+            <div class="tip-icon" aria-hidden="true">☁</div>
+            <h3>Make the moment smaller</h3>
+            <p>Choose just the next kind thing you can do for yourself. The rest can wait.</p>
+          </article>
+          <article class="tip">
+            <div class="tip-icon" aria-hidden="true">☕</div>
+            <h3>Soften your surroundings</h3>
+            <p>Take a sip of water, loosen your shoulders, or move somewhere that feels a little quieter.</p>
+          </article>
+          <article class="tip">
+            <div class="tip-icon" aria-hidden="true">🌱</div>
+            <h3>Speak gently to yourself</h3>
+            <p>Try: “This is difficult, and I can take it one moment at a time.”</p>
+          </article>
+        </div>
+
+        <div class="tools-grid">
+          <article class="tool-card">
+            <h3>A moment to breathe</h3>
+            <p class="sub">Follow the circle at a comfortable pace. Let your breathing stay gentle. You can stop whenever you like.</p>
+            <div class="breathing-area" aria-live="polite">
+              <div class="breath-orbit" id="breathOrbit">
+                <div class="breath-core">
+                  <span class="breath-prompt" id="breathPrompt">Ready?</span>
+                  <span class="breath-count" id="breathCount">Take your time</span>
+                </div>
+              </div>
+            </div>
+            <div class="tool-actions">
+              <button class="button" id="breathToggle" type="button">Start breathing</button>
+              <button class="button secondary" id="breathReset" type="button">Reset</button>
+            </div>
+            <p class="status" id="breathStatus">A gentle pattern: inhale for 4, hold for 2, exhale for 6.</p>
+          </article>
+
+          <article class="tool-card">
+            <h3>Ground yourself: 5–4–3–2–1</h3>
+            <p class="sub">Gently notice what's around you. There is no need to rush or get every item “right”.</p>
+            <ul class="grounding-list">
+              <li class="grounding-item">
+                <input type="checkbox" id="sense5">
+                <label for="sense5"><strong>5 things you can see</strong><span>Notice colors, shapes, light, or small details.</span></label>
+              </li>
+              <li class="grounding-item">
+                <input type="checkbox" id="sense4">
+                <label for="sense4"><strong>4 things you can feel</strong><span>Notice the chair beneath you or your feet against the floor.</span></label>
+              </li>
+              <li class="grounding-item">
+                <input type="checkbox" id="sense3">
+                <label for="sense3"><strong>3 things you can hear</strong><span>Listen for sounds nearby or far away.</span></label>
+              </li>
+              <li class="grounding-item">
+                <input type="checkbox" id="sense2">
+                <label for="sense2"><strong>2 things you can smell</strong><span>Notice a scent, or the air around you.</span></label>
+              </li>
+              <li class="grounding-item">
+                <input type="checkbox" id="sense1">
+                <label for="sense1"><strong>1 thing you can taste</strong><span>Notice a taste, or take a slow sip of water.</span></label>
+              </li>
+            </ul>
+            <div class="progress-line" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+            <p class="progress-text" id="progressText" aria-live="polite">0 of 5 steps completed</p>
+            <button class="button secondary" id="groundingReset" type="button">Reset checklist</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="help">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">You matter. Support is here.</p>
+          <h2>Reaching out is a brave step.</h2>
+        </div>
+        <p class="help-intro">You do not have to carry everything alone. If things feel too heavy, consider reaching out to someone you trust or a trained support service. You deserve to be heard with care and without judgment.</p>
+
+        <div class="help-cards">
+          <article class="help-card">
+            <span class="tag">Guyana</span>
+            <h3>915 Suicide Lifeline</h3>
+            <div class="help-number">915</div>
+            <p>Call or text 915 for free, confidential support, 24 hours a day. You can reach out for emotional distress, anxiety, depression, or a crisis.</p>
+            <button class="copy-button" type="button" data-copy="915">Copy Number</button>
+            <p class="copy-status" aria-live="polite"></p>
+            <p><a href="https://mentalhealth.gov.gy/" target="_blank" rel="noopener noreferrer">Visit 915 Lifeline</a></p>
+          </article>
+
+          <article class="help-card">
+            <span class="tag">Guyana</span>
+            <h3>Domestic Violence Helpline</h3>
+            <div class="help-number">914</div>
+            <p>Text <strong>HELP</strong> to 914 to connect with a trained volunteer Crisis Counselor. Free, confidential text support is available 24/7 in the Guyana.</p>
+            <button class="copy-button" type="button" data-copy="914">Copy Number</button>
+            <p class="copy-status" aria-live="polite"></p>
+            <p><a href="https://findahelpline.com/organizations/914-hotline" target="_blank" rel="noopener noreferrer">Visit Domestic Violence Helpline</a></p>
+          </article>
+        </div>
+
+        <div class="global-note">
+          <strong>Outside Guyana?</strong> These numbers may not work where you live. Find a local, verified support service through <a href="https://findahelpline.com/" target="_blank" rel="noopener noreferrer">Find a Helpline</a>. If you are in immediate danger or may act on thoughts of harming yourself, contact your local emergency service or go to the nearest emergency department. If possible, stay with someone you trust.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Take what helps. Leave what doesn't. You deserve kindness, including from yourself.</p>
+  </footer>
+
+  <script>
+    // Gentle guided breathing: inhale 4 seconds, hold 2 seconds, exhale 6 seconds.
+    const orbit = document.getElementById('breathOrbit');
+    const promptText = document.getElementById('breathPrompt');
+    const countText = document.getElementById('breathCount');
+    const toggleButton = document.getElementById('breathToggle');
+    const resetButton = document.getElementById('breathReset');
+    const statusText = document.getElementById('breathStatus');
+    const phases = [
+      { name: 'Inhale', seconds: 4, className: 'inhale', hint: 'Breathe in gently' },
+      { name: 'Hold', seconds: 2, className: 'hold', hint: 'Rest softly' },
+      { name: 'Exhale', seconds: 6, className: 'exhale', hint: 'Let the breath go' }
+    ];
+    let phaseIndex = 0;
+    let secondsLeft = phases[0].seconds;
+    let breathingTimer = null;
+    let breathingActive = false;
+
+    function showBreathPhase() {
+      const phase = phases[phaseIndex];
+      orbit.className = 'breath-orbit ' + phase.className;
+      promptText.textContent = phase.name;
+      countText.textContent = secondsLeft + (secondsLeft === 1 ? ' second' : ' seconds');
+      statusText.textContent = phase.hint + '. There is no need to force your breath.';
+    }
+
+    function breathTick() {
+      secondsLeft -= 1;
+      if (secondsLeft <= 0) {
+        phaseIndex = (phaseIndex + 1) % phases.length;
+        secondsLeft = phases[phaseIndex].seconds;
+      }
+      showBreathPhase();
+    }
+
+    function startBreathing() {
+      if (breathingActive) return;
+      breathingActive = true;
+      toggleButton.textContent = 'Pause';
+      showBreathPhase();
+      breathingTimer = window.setInterval(breathTick, 1000);
+    }
+
+    function pauseBreathing() {
+      breathingActive = false;
+      window.clearInterval(breathingTimer);
+      breathingTimer = null;
+      toggleButton.textContent = 'Continue';
+      promptText.textContent = 'Paused';
+      countText.textContent = 'Take your time';
+      orbit.className = 'breath-orbit';
+      statusText.textContent = 'Whenever you feel ready, you can continue or reset.';
+    }
+
+    function resetBreathing() {
+      window.clearInterval(breathingTimer);
+      breathingTimer = null;
+      breathingActive = false;
+      phaseIndex = 0;
+      secondsLeft = phases[0].seconds;
+      toggleButton.textContent = 'Start breathing';
+      promptText.textContent = 'Ready?';
+      countText.textContent = 'Take your time';
+      orbit.className = 'breath-orbit';
+      statusText.textContent = 'A gentle pattern: inhale for 4, hold for 2, exhale for 6.';
+    }
+
+    toggleButton.addEventListener('click', () => {
+      if (breathingActive) pauseBreathing();
+      else startBreathing();
+    });
+    resetButton.addEventListener('click', resetBreathing);
+
+    // Grounding checklist progress and reset.
+    const groundingChecks = Array.from(document.querySelectorAll('.grounding-list input[type="checkbox"]'));
+    const progressFill = document.getElementById('progressFill');
+    const progressText = document.getElementById('progressText');
+
+    function updateProgress() {
+      const completed = groundingChecks.filter(check => check.checked).length;
+      progressFill.style.width = (completed / groundingChecks.length * 100) + '%';
+      progressText.textContent = completed + ' of 5 steps completed' + (completed === 5 ? ' · Well done, you took a moment for yourself.' : '');
+    }
+    groundingChecks.forEach(check => check.addEventListener('change', updateProgress));
+    document.getElementById('groundingReset').addEventListener('click', () => {
+      groundingChecks.forEach(check => { check.checked = false; });
+      updateProgress();
+    });
+
+    // Copy support numbers with a graceful fallback.
+    document.querySelectorAll('[data-copy]').forEach(button => {
+      button.addEventListener('click', async () => {
+        const value = button.dataset.copy;
+        const message = button.parentElement.querySelector('.copy-status');
+        try {
+          await navigator.clipboard.writeText(value);
+          message.textContent = 'Copied ' + value + ' to your clipboard.';
+        } catch (error) {
+          message.textContent = 'Please copy this number: ' + value;
+        }
+      });
+    });
+  </script>
+</body>
+</html>
