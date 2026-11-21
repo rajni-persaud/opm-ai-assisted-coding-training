@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -66,13 +66,33 @@
     .hero {
       position: relative;
       overflow: hidden;
-      padding: clamp(76px, 12vw, 142px) 0 clamp(82px, 11vw, 130px);
-      background:
-        radial-gradient(ellipse at 82% 22%, rgba(220, 230, 237, .8), transparent 34%),
-        radial-gradient(ellipse at 13% 78%, rgba(220, 231, 220, .8), transparent 34%),
-        var(--cream);
+      min-height: clamp(570px, 70vh, 760px);
+      padding: 0;
+      background: var(--cream);
     }
+    .hero-slides { position: relative; min-height: inherit; }
+    .hero-slide {
+      position: absolute; inset: 0; display: flex; align-items: center;
+      padding: clamp(76px, 12vw, 142px) 0 clamp(82px, 11vw, 130px);
+      background-position: center; background-size: cover;
+      opacity: 0; visibility: hidden; transition: opacity 2s ease, visibility 2s ease;
+    }
+    .hero-slide.active { opacity: 1; visibility: visible; }
+    .hero-overlay { position: absolute; inset: 0; background: rgba(246, 244, 237, .84); }
     .hero-inner { max-width: 760px; position: relative; z-index: 1; }
+    .carousel-arrow {
+      position: absolute; z-index: 2; top: 50%; transform: translateY(-50%);
+      display: grid; place-items: center; width: 46px; height: 46px; padding: 0;
+      border: 1px solid rgba(52, 77, 65, .2); border-radius: 50%;
+      background: rgba(255, 254, 250, .82); color: var(--sage-dark); cursor: pointer;
+    }
+    .carousel-arrow:hover { background: #fffefa; }
+    .carousel-arrow:focus-visible, .carousel-dot:focus-visible { outline: 3px solid #8da99a; outline-offset: 4px; }
+    .carousel-arrow.prev { left: clamp(14px, 3vw, 42px); }
+    .carousel-arrow.next { right: clamp(14px, 3vw, 42px); }
+    .carousel-dots { position: absolute; z-index: 2; bottom: 24px; left: 50%; display: flex; gap: 10px; transform: translateX(-50%); }
+    .carousel-dot { width: 11px; height: 11px; padding: 0; border: 1px solid var(--sage-dark); border-radius: 50%; background: transparent; cursor: pointer; }
+    .carousel-dot.active { background: var(--sage-dark); }
     .eyebrow {
       display: inline-flex;
       align-items: center;
@@ -320,7 +340,10 @@
       .nav-links a { font-size: .82rem; }
       .tips { grid-template-columns: 1fr; }
       .tools-grid, .help-cards { grid-template-columns: 1fr; }
-      .hero { padding-top: 82px; }
+      .hero { min-height: 640px; }
+      .hero-slide { padding: 82px 0 92px; }
+      .hero-inner { width: min(82vw, 600px); }
+      .carousel-arrow { width: 38px; height: 38px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
@@ -341,12 +364,41 @@
   <main>
 
     <header class="hero" id="home">
-      <div class="wrap hero-inner fade-in">
-        <p class="eyebrow">A gentle pause for you</p>
-        <h1>You don't have to figure it all out today.</h1>
-        <p class="hero-copy">If your mind feels busy or the day feels heavy, take this moment one breath at a time. You deserve patience, care, and support exactly as you are.</p>
-        <a class="button" href="#tools">Find a little calm <span aria-hidden="true">↓</span></a>
-        <p class="hero-note"><span aria-hidden="true">✿</span> There is no right way to feel. Start wherever you are.</p>
+      <div class="hero-slides" id="heroSlides">
+        <div class="hero-slide active" style="background-image: url('assets/images/slide_1.jpg');" aria-hidden="false">
+          <div class="hero-overlay"></div><div class="wrap hero-inner">
+            <p class="eyebrow">A gentle pause for you</p>
+            <h1>You don't have to figure it all out today.</h1>
+            <p class="hero-copy">If your mind feels busy or the day feels heavy, take this moment one breath at a time. You deserve patience, care, and support exactly as you are.</p>
+            <a class="button" href="#tools">Find a little calm <span aria-hidden="true">&darr;</span></a>
+            <p class="hero-note"><span aria-hidden="true">&#10047;</span> There is no right way to feel. Start wherever you are.</p>
+          </div>
+        </div>
+        <div class="hero-slide" style="background-image: url('assets/images/slide_2.jpg');" aria-hidden="true">
+          <div class="hero-overlay"></div><div class="wrap hero-inner">
+            <p class="eyebrow">One moment at a time</p>
+            <h1>You are allowed to take things slowly.</h1>
+            <p class="hero-copy">You don't have to have everything figured out. Give yourself permission to pause, breathe, and take life one small step at a time.</p>
+            <a class="button" href="#tools">Find a little calm <span aria-hidden="true">&darr;</span></a>
+            <p class="hero-note"><span aria-hidden="true">&#10047;</span> Progress doesn't have to be rushed.</p>
+          </div>
+        </div>
+        <div class="hero-slide" style="background-image: url('assets/images/slide_3.jpg');" aria-hidden="true">
+          <div class="hero-overlay"></div><div class="wrap hero-inner">
+            <p class="eyebrow">A little reminder for today</p>
+            <h1>Even the smallest moments of peace matter.</h1>
+            <p class="hero-copy">On difficult days, remember that you deserve kindness, rest, and understanding. You are worthy of care, even when things feel difficult.</p>
+            <a class="button" href="#tools">Find a little calm <span aria-hidden="true">&darr;</span></a>
+            <p class="hero-note"><span aria-hidden="true">&#10047;</span> There is still room for brighter moments.</p>
+          </div>
+        </div>
+        <button class="carousel-arrow prev" id="heroPrev" aria-label="Previous slide" type="button">&#10094;</button>
+        <button class="carousel-arrow next" id="heroNext" aria-label="Next slide" type="button">&#10095;</button>
+        <div class="carousel-dots" role="group" aria-label="Choose a slide">
+          <button class="carousel-dot active" aria-label="Go to slide 1" aria-current="true" type="button"></button>
+          <button class="carousel-dot" aria-label="Go to slide 2" type="button"></button>
+          <button class="carousel-dot" aria-label="Go to slide 3" type="button"></button>
+        </div>
       </div>
     </header>
 
@@ -470,6 +522,44 @@
   </footer>
 
   <script>
+    // Hero carousel controls and autoplay.
+    const heroSlides = Array.from(document.querySelectorAll('.hero-slide'));
+    const heroDots = Array.from(document.querySelectorAll('.carousel-dot'));
+    const heroRegion = document.getElementById('heroSlides');
+    let heroIndex = 0;
+    let heroTimer = null;
+    let heroManuallyPaused = false;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function showHeroSlide(index) {
+      heroIndex = (index + heroSlides.length) % heroSlides.length;
+      heroSlides.forEach((slide, i) => {
+        const selected = i === heroIndex;
+        slide.classList.toggle('active', selected);
+        slide.setAttribute('aria-hidden', String(!selected));
+      });
+      heroDots.forEach((dot, i) => {
+        const selected = i === heroIndex;
+        dot.classList.toggle('active', selected);
+        if (selected) dot.setAttribute('aria-current', 'true');
+        else dot.removeAttribute('aria-current');
+      });
+    }
+    function stopHeroAutoplay() { window.clearInterval(heroTimer); heroTimer = null; }
+    function startHeroAutoplay() {
+      stopHeroAutoplay();
+      if (!reducedMotion && !heroManuallyPaused) heroTimer = window.setInterval(() => showHeroSlide(heroIndex + 1), 9000);
+    }
+    heroRegion.addEventListener('mouseenter', stopHeroAutoplay);
+    heroRegion.addEventListener('mouseleave', startHeroAutoplay);
+    heroRegion.addEventListener('focusin', stopHeroAutoplay);
+    heroRegion.addEventListener('focusout', event => {
+      if (!heroRegion.contains(event.relatedTarget)) startHeroAutoplay();
+    });
+    document.getElementById('heroPrev').addEventListener('click', () => { heroManuallyPaused = true; stopHeroAutoplay(); showHeroSlide(heroIndex - 1); });
+    document.getElementById('heroNext').addEventListener('click', () => { heroManuallyPaused = true; stopHeroAutoplay(); showHeroSlide(heroIndex + 1); });
+    heroDots.forEach((dot, i) => dot.addEventListener('click', () => { heroManuallyPaused = true; stopHeroAutoplay(); showHeroSlide(i); }));
+    startHeroAutoplay();
     // Gentle guided breathing: inhale 4 seconds, hold 2 seconds, exhale 6 seconds.
     const orbit = document.getElementById('breathOrbit');
     const promptText = document.getElementById('breathPrompt');
@@ -550,7 +640,7 @@
     function updateProgress() {
       const completed = groundingChecks.filter(check => check.checked).length;
       progressFill.style.width = (completed / groundingChecks.length * 100) + '%';
-      progressText.textContent = completed + ' of 5 steps completed' + (completed === 5 ? ' · Well done, you took a moment for yourself.' : '');
+      progressText.textContent = completed + ' of 5 steps completed' + (completed === 5 ? ' Â· Well done, you took a moment for yourself.' : '');
     }
     groundingChecks.forEach(check => check.addEventListener('change', updateProgress));
     document.getElementById('groundingReset').addEventListener('click', () => {
