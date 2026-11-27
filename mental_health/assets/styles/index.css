@@ -69,26 +69,46 @@
       opacity: 0; visibility: hidden; transition: opacity 2s ease, visibility 2s ease;
     }
     .hero-slide.active { opacity: 1; visibility: visible; }
-    .hero-overlay { position: absolute; inset: 0; background: rgba(246, 244, 237, .84); }
+    .hero-overlay {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+            ellipse at center,
+            rgba(246, 244, 237, .88) 0%,
+            rgba(246, 244, 237, .68) 55%,
+            rgba(246, 244, 237, .35) 100%
+        );
+    }   
     .hero-inner {
-      display: grid;
-      grid-template-rows: 24px 300px 128px 50px 34px;
-      align-content: center;
-      max-width: 760px;
-      position: relative;
-      z-index: 1;
-    }
+        display: grid;
+        gap: 16px;
+        align-content: center;
+        justify-items: center;
+        width: min(760px, 78vw);
+        margin-inline: auto;
+        position: relative;
+        z-index: 1;
+        text-align: center;
+    }   
     .hero-inner .eyebrow { margin-bottom: 0; }
     .hero-inner h1 { margin-bottom: 0; }
     .hero-inner h1 span { display: block; }
-    .hero-inner .hero-copy { margin-bottom: 0; }
-    .hero-inner .hero-note { margin-top: 0; }
-    .carousel-arrow {
-      position: absolute; z-index: 2; top: 50%; transform: translateY(-50%);
-      display: grid; place-items: center; width: 46px; height: 46px; padding: 0;
-      border: 1px solid rgba(52, 77, 65, .2); border-radius: 50%;
-      background: rgba(255, 254, 250, .82); color: var(--sage-dark); cursor: pointer;
+    .hero-inner .hero-copy {
+        margin: 0 auto;
+        max-width: 590px;
     }
+
+    .hero-inner .hero-note {
+    margin: 0;
+    justify-content: center;
+    text-align: center;
+    }    
+    .carousel-arrow {
+        position: absolute; z-index: 2; top: 50%; transform: translateY(-50%);
+        display: grid; place-items: center; width: 46px; height: 46px; padding: 0;
+        border: 1px solid rgba(52, 77, 65, .2); border-radius: 50%;
+        background: rgba(255, 254, 250, .82); color: var(--sage-dark); cursor: pointer;
+        }
     .carousel-arrow:hover { background: #fffefa; }
     .carousel-arrow:focus-visible, .carousel-dot:focus-visible { outline: 3px solid #8da99a; outline-offset: 4px; }
     .carousel-arrow.prev { left: clamp(14px, 3vw, 42px); }
@@ -369,7 +389,6 @@
       .hero { min-height: 700px; }
       .hero-slide { padding: 82px 0 92px; }
       .hero-inner { width: min(82vw, 600px); }
-      .hero-inner { grid-template-rows: 24px 180px 136px 50px 34px; }
       .hero-inner h1 { font-size: clamp(2.2rem, 8vw, 3.2rem); }
       .carousel-arrow { width: 38px; height: 38px; }
     }
