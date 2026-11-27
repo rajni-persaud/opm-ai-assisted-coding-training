@@ -5,6 +5,7 @@
     let heroIndex = 0;
     let heroTimer = null;
     let heroManuallyPaused = false;
+    const heroToggle = document.getElementById('heroToggle');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     function showHeroSlide(index) {
@@ -23,8 +24,13 @@
     }
     function stopHeroAutoplay() { window.clearInterval(heroTimer); heroTimer = null; }
     function startHeroAutoplay() {
-      stopHeroAutoplay();
-      if (!reducedMotion && !heroManuallyPaused) heroTimer = window.setInterval(() => showHeroSlide(heroIndex + 1), 9000);
+        stopHeroAutoplay();
+        if (!reducedMotion && !heroManuallyPaused) {
+            heroTimer = window.setInterval(
+            () => showHeroSlide(heroIndex + 1),
+            9000
+            );
+        }
     }
     heroRegion.addEventListener('mouseenter', stopHeroAutoplay);
     heroRegion.addEventListener('mouseleave', startHeroAutoplay);
@@ -35,6 +41,19 @@
     document.getElementById('heroPrev').addEventListener('click', () => { heroManuallyPaused = true; stopHeroAutoplay(); showHeroSlide(heroIndex - 1); });
     document.getElementById('heroNext').addEventListener('click', () => { heroManuallyPaused = true; stopHeroAutoplay(); showHeroSlide(heroIndex + 1); });
     heroDots.forEach((dot, i) => dot.addEventListener('click', () => { heroManuallyPaused = true; stopHeroAutoplay(); showHeroSlide(i); }));
+    heroToggle.addEventListener('click', () => {
+        heroManuallyPaused = !heroManuallyPaused;
+
+        if (heroManuallyPaused) {
+            stopHeroAutoplay();
+            heroToggle.textContent = 'Play';
+            heroToggle.setAttribute('aria-label', 'Resume slideshow');
+        } else {
+            startHeroAutoplay();
+            heroToggle.textContent = 'Pause';
+            heroToggle.setAttribute('aria-label', 'Pause slideshow');
+        }
+    });
     startHeroAutoplay();
     // Gentle guided breathing: inhale 4 seconds, hold 2 seconds, exhale 6 seconds.
     const orbit = document.getElementById('breathOrbit');

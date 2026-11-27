@@ -93,6 +93,29 @@
     .carousel-arrow:focus-visible, .carousel-dot:focus-visible { outline: 3px solid #8da99a; outline-offset: 4px; }
     .carousel-arrow.prev { left: clamp(14px, 3vw, 42px); }
     .carousel-arrow.next { right: clamp(14px, 3vw, 42px); }
+    .carousel-toggle {
+        position: absolute;
+        z-index: 3;
+        right: 42px;
+        bottom: 20px;
+        padding: 9px 16px;
+        border: 1px solid rgba(52, 77, 65, .2);
+        border-radius: 30px;
+        background: rgba(255, 254, 250, .9);
+        color: var(--sage-dark);
+        font-size: .85rem;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .carousel-toggle:hover {
+        background: #fffefa;
+    }
+
+    .carousel-toggle:focus-visible {
+        outline: 3px solid #8da99a;
+        outline-offset: 4px;
+    }
     .carousel-dots { position: absolute; z-index: 2; bottom: 24px; left: 50%; display: flex; gap: 10px; transform: translateX(-50%); }
     .carousel-dot { width: 11px; height: 11px; padding: 0; border: 1px solid var(--sage-dark); border-radius: 50%; background: transparent; cursor: pointer; }
     .carousel-dot.active { background: var(--sage-dark); }
