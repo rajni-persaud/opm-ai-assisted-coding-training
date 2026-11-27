@@ -104,15 +104,42 @@
     text-align: center;
     }    
     .carousel-arrow {
-        position: absolute; z-index: 2; top: 50%; transform: translateY(-50%);
-        display: grid; place-items: center; width: 46px; height: 46px; padding: 0;
-        border: 1px solid rgba(52, 77, 65, .2); border-radius: 50%;
-        background: rgba(255, 254, 250, .82); color: var(--sage-dark); cursor: pointer;
-        }
-    .carousel-arrow:hover { background: #fffefa; }
-    .carousel-arrow:focus-visible, .carousel-dot:focus-visible { outline: 3px solid #8da99a; outline-offset: 4px; }
-    .carousel-arrow.prev { left: clamp(14px, 3vw, 42px); }
-    .carousel-arrow.next { right: clamp(14px, 3vw, 42px); }
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    transform: translateY(-50%);
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    border: 1px solid rgba(52, 77, 65, .2);
+    border-radius: 50%;
+    background: rgba(255, 254, 250, .85);
+    color: var(--sage-dark);
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: background .25s ease, box-shadow .25s ease;
+    }
+
+    .carousel-arrow:hover {
+    background: #fffefa;
+    box-shadow: 0 3px 12px rgba(52, 77, 65, .12);
+    }
+
+    .carousel-arrow:focus-visible,
+    .carousel-dot:focus-visible {
+    outline: 3px solid #8da99a;
+    outline-offset: 4px;
+    }
+
+    .carousel-arrow.prev {
+    left: clamp(14px, 3vw, 42px);
+    }
+
+    .carousel-arrow.next {
+    right: clamp(14px, 3vw, 42px);
+    }
     .carousel-toggle {
         position: absolute;
         z-index: 3;
@@ -137,8 +164,34 @@
         outline-offset: 4px;
     }
     .carousel-dots { position: absolute; z-index: 2; bottom: 24px; left: 50%; display: flex; gap: 10px; transform: translateX(-50%); }
-    .carousel-dot { width: 11px; height: 11px; padding: 0; border: 1px solid var(--sage-dark); border-radius: 50%; background: transparent; cursor: pointer; }
-    .carousel-dot.active { background: var(--sage-dark); }
+    .carousel-dot {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    }
+
+    .carousel-dot::before {
+    content: "";
+    width: 9px;
+    height: 9px;
+    border: 1px solid var(--sage-dark);
+    border-radius: 50%;
+    background: transparent;
+    transition: width .3s ease, background .3s ease;
+    }
+
+    .carousel-dot.active::before {
+    width: 23px;
+    height: 9px;
+    border-radius: 20px;
+    background: var(--sage-dark);
+    }
     .eyebrow {
       display: inline-flex;
       align-items: center;
@@ -390,7 +443,10 @@
       .hero-slide { padding: 82px 0 92px; }
       .hero-inner { width: min(82vw, 600px); }
       .hero-inner h1 { font-size: clamp(2.2rem, 8vw, 3.2rem); }
-      .carousel-arrow { width: 38px; height: 38px; }
+      .carousel-arrow {
+            width: 44px;
+            height: 44px;
+       }    
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
