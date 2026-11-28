@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Meet Rajni Persaud, an aspiring developer who loves technology, creativity and building meaningful digital experiences.">
+  <title>About the Developer | Rajni Persaud</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #29213b;
+      --muted: #716b7b;
+      --purple: #7041a8;
+      --purple-dark: #48216f;
+      --lavender: #f1eafa;
+      --pink: #f7e5ef;
+      --sage: #e9f0e8;
+      --cream: #fffdfb;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 12%, #f5eafa 0, transparent 28rem),
+        radial-gradient(circle at 95% 90%, #eaf1e8 0, transparent 30rem),
+        var(--cream);
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.7;
+    }
+    a { color: inherit; }
+    .page { width: min(1120px, calc(100% - 40px)); margin: auto; padding: 28px 0 48px; }
+    .topbar { display:flex; align-items:center; justify-content:space-between; gap:18px; margin-bottom:42px; }
+    .brand { font-weight:700; letter-spacing:.02em; color:var(--purple-dark); }
+    .back { text-decoration:none; color:var(--purple); font-weight:600; font-size:.94rem; }
+    .back:hover, .social:hover { text-decoration:underline; }
+    .hero {
+      display:grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr);
+      align-items:center; gap: clamp(28px, 5vw, 64px);
+      padding: clamp(22px, 4vw, 48px);
+      border:1px solid rgba(112,65,168,.12); border-radius:30px;
+      background:rgba(255,255,255,.78);
+      box-shadow:0 24px 70px rgba(65,38,91,.09);
+      overflow:hidden;
+    }
+    .eyebrow { display:inline-flex; align-items:center; gap:9px; color:var(--purple); font-size:.78rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
+    .eyebrow:before { content:""; width:24px; height:2px; background:#d77baa; border-radius:3px; }
+    h1 { font-family:"Playfair Display", Georgia, serif; font-size:clamp(2.7rem, 5.5vw, 4.7rem); line-height:1.08; margin:16px 0 12px; letter-spacing:-.035em; }
+    h1 span { color:var(--purple); }
+    .lead { color:var(--muted); font-size:1.13rem; max-width:530px; margin:0 0 20px; }
+    .intro { font-size:1rem; color:#514b5c; max-width:550px; }
+    .tagline { margin:24px 0; color:var(--purple-dark); font-weight:700; letter-spacing:.04em; }
+    .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:26px; }
+    .button { display:inline-flex; align-items:center; justify-content:center; padding:12px 19px; border-radius:999px; text-decoration:none; font-weight:700; transition:transform .2s, box-shadow .2s; }
+    .button:hover { transform:translateY(-2px); box-shadow:0 9px 20px rgba(72,33,111,.15); }
+    .primary { color:white; background:var(--purple); }
+    .secondary { color:var(--purple-dark); background:var(--lavender); }
+    .portrait-wrap { position:relative; }
+    .portrait-wrap:before { content:""; position:absolute; inset:5% -3% -3% 5%; border-radius:28px; background:linear-gradient(145deg,#eadcf9,#f8e6ef); transform:rotate(3deg); }
+    .portrait { position:relative; display:block; width:100%; border-radius:24px; box-shadow:0 16px 40px rgba(51,28,72,.16); }
+    .caption { position:relative; margin:14px 0 0; text-align:center; color:var(--muted); font-size:.83rem; }
+    .details { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:24px; }
+    .detail { padding:22px; border-radius:20px; background:rgba(255,255,255,.76); border:1px solid rgba(112,65,168,.10); }
+    .detail .icon { font-size:1.45rem; }
+    .detail h2 { margin:8px 0 5px; font-family:"Playfair Display",Georgia,serif; font-size:1.25rem; }
+    .detail p { margin:0; color:var(--muted); font-size:.94rem; }
+    footer { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding:28px 4px 0; color:var(--muted); font-size:.88rem; }
+    .social { color:var(--purple); text-decoration:none; font-weight:700; }
+    @media (max-width:760px) {
+      .page { width:min(100% - 26px, 560px); padding-top:18px; }
+      .topbar { margin-bottom:22px; }
+      .hero { grid-template-columns:1fr; padding:22px; border-radius:23px; }
+      .portrait-wrap { grid-row:1; max-width:470px; margin:auto; }
+      .details { grid-template-columns:1fr; }
+      footer { justify-content:center; text-align:center; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } *, *:before, *:after { transition:none !important; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <nav class="topbar" aria-label="Main navigation">
+      <div class="brand">Rajni Persaud</div>
+      <a class="back" href="index.html">← Back to the website</a>
+    </nav>
+
+    <section class="hero" aria-labelledby="page-title">
+      <div class="copy">
+        <div class="eyebrow">A little about the creator</div>
+        <h1 id="page-title">Hello, I'm <span>Rajni!</span></h1>
+        <p class="lead">I love exploring the possibilities of technology, creativity and thoughtful problem-solving.</p>
+        <p class="intro">I'm an aspiring developer with a background in software development and previous experience exploring AI engineering. After taking a different professional path for a while, I'm enjoying reconnecting with coding, learning new things and building projects that have a purpose.</p>
+        <p class="intro">This website began as a project during the AI-Assisted Coding and Website Development Training Programme organised by the Office of the Prime Minister (OPM), Guyana. I chose mental health as its focus because I wanted to explore how technology could help create a welcoming space with simple tools and helpful local resources.</p>
+        <p class="tagline">Code. Create. Inspire.</p>
+        <div class="actions">
+          <a class="button primary" href="https://github.com/rajni-persaud" target="_blank" rel="noopener noreferrer">Explore my GitHub ↗</a>
+          <a class="button secondary" href="https://www.linkedin.com/in/rajnipersaud/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a>
+        </div>
+      </div>
+      <div class="portrait-wrap">
+        <img class="portrait" src="./assets/images/rajni-developer.png" alt="Illustration of Rajni as a developer working at a laptop, with coding and creative elements">
+        <p class="caption">Learning, creating and growing one project at a time.</p>
+      </div>
+    </section>
+
+    <section class="details" aria-label="What inspires my work">
+      <article class="detail">
+        <div class="icon" aria-hidden="true">💻</div>
+        <h2>Technology</h2>
+        <p>Exploring software development and AI, and discovering how digital tools can make everyday tasks easier.</p>
+      </article>
+      <article class="detail">
+        <div class="icon" aria-hidden="true">🎨</div>
+        <h2>Creativity</h2>
+        <p>Enjoying the process of turning ideas into something people can see, use and connect with.</p>
+      </article>
+      <article class="detail">
+        <div class="icon" aria-hidden="true">🌱</div>
+        <h2>Purpose</h2>
+        <p>Learning by doing and looking for opportunities to use technology in ways that are useful and meaningful.</p>
+      </article>
+    </section>
+
+    <footer>
+      <span>Made with curiosity and a little creativity.</span>
+      <a class="social" href="https://github.com/rajni-persaud" target="_blank" rel="noopener noreferrer">GitHub profile ↗</a>
+    </footer>
+  </main>
+</body>
+</html>
